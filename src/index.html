@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SakhiAI — AI for Inclusive Learning & Empowerment</title>
+  <style>
+    :root {
+      --navy: #0f4c81;
+      --blue: #1d4ed8;
+      --sky: #0284c7;
+      --teal: #0d9488;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --gold: #f59e0b;
+      --green: #16a34a;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; }
+    header {
+      background: linear-gradient(120deg, #0a2e52, #0f4c81 55%, #0284c7);
+      color: #fff;
+      padding: 22px 24px 18px;
+      box-shadow: 0 4px 18px rgba(15, 76, 129, 0.22);
+    }
+    .header-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.3px; }
+    .brand p { font-size: 0.9rem; opacity: 0.92; margin-top: 3px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    nav { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; overflow-x: auto; gap: 6px; padding: 10px 16px; }
+    .tab-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; white-space: nowrap; transition: all 0.18s;
+    }
+    .tab-btn:hover { background: #eff6ff; color: var(--navy); }
+    .tab-btn.active { background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(15,76,129,0.25); }
+    main { max-width: 1120px; margin: 22px auto 48px; padding: 0 16px; }
+    .panel { display: none; animation: fadeIn 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.18rem; color: var(--navy); margin-bottom: 6px; }
+    .card h3 { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text); margin: 10px 0 5px; }
+    select, input, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.93rem; background: #fff; color: var(--text);
+    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border: none;
+      border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.16s;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: #0a365d; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+    .btn-outline:hover { background: #eff6ff; }
+    .prompt-box {
+      background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem;
+      white-space: pre-wrap; min-height: 155px; margin-top: 8px; line-height: 1.6;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .toast { display: inline-block; margin-left: 8px; color: var(--green); font-weight: 700; font-size: 0.86rem; }
+    .vocab-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #f8fafc;
+    }
+    .vocab-en { font-weight: 700; color: var(--navy); font-size: 0.96rem; }
+    .vocab-hi { color: var(--teal); font-weight: 600; font-size: 0.92rem; margin-top: 4px; }
+    .quiz-q { padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; background: #fafcff; }
+    .quiz-opt { display: block; margin: 6px 0; padding: 8px 10px; border-radius: 7px; border: 1px solid #e2e8f0; cursor: pointer; background: #fff; }
+    .quiz-opt:hover { border-color: var(--sky); background: #f0f9ff; }
+    .feedback { margin-top: 8px; font-weight: 700; font-size: 0.9rem; }
+    .ok { color: var(--green); }
+    .no { color: var(--red); }
+    .kpi {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff); border: 1px solid #bfdbfe;
+      border-radius: 12px; padding: 16px; text-align: center;
+    }
+    .kpi .num { font-size: 1.75rem; font-weight: 800; color: var(--navy); }
+    .kpi .lbl { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .bar-row { margin: 12px 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; position: relative; }
+    .bar-pre { height: 100%; background: #94a3b8; position: absolute; left: 0; top: 0; border-radius: 999px; z-index: 2; }
+    .bar-post { height: 100%; background: linear-gradient(90deg, var(--navy), var(--sky)); position: absolute; left: 0; top: 0; border-radius: 999px; z-index: 1; }
+    .safe-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 8px; background: #fff; }
+    .safe-item input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 20px 16px 32px; border-top: 1px solid var(--border); background: #fff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>SakhiAI — AI for Inclusive Learning & Empowerment</h1>
+      <p>Guided AI Prompting, Bilingual Learning, Women's Skill Studio & Responsible AI Hub | AICW Fellowship 2026</p>
+    </div>
+    <div class="badge-row">
+      <span class="badge">SDG 4: Quality Education</span>
+      <span class="badge">SDG 5: Gender Equality</span>
+      <span class="badge">SDG 10: Reduced Inequalities</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="showTab('prompt', this)">1. Smart Prompt Builder</button>
+    <button class="tab-btn" onclick="showTab('learn', this)">2. Bilingual Learning & Quiz</button>
+    <button class="tab-btn" onclick="showTab('women', this)">3. Women Empowerment Studio</button>
+    <button class="tab-btn" onclick="showTab('safety', this)">4. Responsible AI & Safety</button>
+    <button class="tab-btn" onclick="showTab('impact', this)">5. Pilot Impact Dashboard</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: SMART PROMPT BUILDER -->
+  <section id="tab-prompt" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Build a Crisp, Effective AI Prompt</h2>
+        <p class="sub">Existing AI tools (ChatGPT, Google Gemini) often confuse beginners when prompts are vague. Select your role and goal to generate a structured, ready-to-use prompt.</p>
+
+        <label for="userRole">Who are you? (Target User)</label>
+        <select id="userRole">
+          <option value="a school child aged 8-12">School Child (Ages 7–12)</option>
+          <option value="a first-year college student">College Student</option>
+          <option value="a homemaker restarting my career or learning digital skills">Woman Learner / Homemaker</option>
+          <option value="a woman planning a low-investment home business in India">Aspiring Woman Entrepreneur</option>
+          <option value="a local worker learning practical English and digital basics">Community Worker / Beginner</option>
+        </select>
+
+        <label for="goalType">What do you want AI to help with?</label>
+        <select id="goalType">
+          <option value="explain">Explain a difficult topic in simple words</option>
+          <option value="english">Learn English sentences with Hindi meanings + short quiz</option>
+          <option value="quiz">Create an age-appropriate practice quiz with feedback</option>
+          <option value="resume">Write a beginner-friendly Resume & Interview Q&A</option>
+          <option value="business">Generate low-investment small business ideas</option>
+        </select>
+
+        <label for="topicInput">Enter your Topic / Skill / Interest</label>
+        <input id="topicInput" type="text" value="Photosynthesis and how plants make food" placeholder="e.g., Basic fractions, Tailoring business, Spoken English for office..." />
+
+        <label for="langPref">Preferred Explanation Language</label>
+        <select id="langPref">
+          <option value="Simple English with Hindi meanings (Bilingual)">Bilingual (English + Hindi meanings)</option>
+          <option value="Simple Hindi (Devanagari)">Simple Hindi (हिन्दी)</option>
+          <option value="Conversational Hinglish">Hinglish (Easy Everyday Mix)</option>
+          <option value="Clear, short beginner English">Simple English</option>
+        </select>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="generatePrompt()">Generate Structured Prompt</button>
+          <button class="btn btn-outline" onclick="loadExample()">Load Example Prompt</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your Verified Prompt (Ready for ChatGPT / Gemini)</h2>
+        <p class="sub">Follows the <strong>R-T-L-F Formula</strong>: <em>Role + Task + Language Level + Output Format</em>.</p>
+        <div id="promptOutput" class="prompt-box">Click "Generate Structured Prompt" to create your customised prompt...</div>
+        <div class="btn-row">
+          <button class="btn btn-teal" onclick="copyPrompt()">Copy Prompt</button>
+          <a class="btn btn-outline" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Google Gemini</a>
+          <a class="btn btn-outline" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
+          <span id="copyToast" class="toast"></span>
+        </div>
+        <div style="margin-top:14px; padding:11px; border-radius:9px; background:#eff6ff; font-size:0.86rem; color:#1e3a8a;">
+          <strong>Tip for Beginners:</strong> Always check AI answers against textbooks or trusted sources, and never type your phone number, Aadhaar, address, or OTP into any AI chat.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BILINGUAL LEARNING & QUIZ -->
+  <section id="tab-learn" class="panel">
+    <div class="card">
+      <h2>Bilingual English–Hindi Daily Practice Cards</h2>
+      <p class="sub">Practical example from our AI Inclusive Learning module: 5 everyday English sentences with Hindi meanings for children and beginners.</p>
+      <div class="grid-3">
+        <div class="vocab-card">
+          <div class="vocab-en">1. "Could you please explain this step by step?"</div>
+          <div class="vocab-hi">क्या आप इसे एक-एक कदम करके समझा सकते हैं?</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">2. "I am learning new digital skills every day."</div>
+          <div class="vocab-hi">मैं हर दिन नए डिजिटल कौशल सीख रही/रहा हूँ।</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">3. "Where is the nearest metro station?"</div>
+          <div class="vocab-hi">सबसे नज़दीकी मेट्रो स्टेशन कहाँ है?</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">4. "Let us verify this information before sharing it."</div>
+          <div class="vocab-hi">इसे साझा करने से पहले आइए इस जानकारी की जांच करें।</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">5. "Thank you for guiding me patiently."</div>
+          <div class="vocab-hi">धैर्यपूर्वक मेरा मार्गदर्शन करने के लिए धन्यवाद।</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Interactive Beginner & Children's Practice Quiz</h2>
+      <p class="sub">Inspired by our age-appropriate AI quiz generator — choose an answer to receive instant, encouraging feedback.</p>
+
+      <div class="quiz-q">
+        <strong>Q1. Which sentence means "क्या आप इसे एक-एक कदम करके समझा सकते हैं?"</strong>
+        <label class="quiz-opt"><input type="radio" name="q1" value="a" /> A) Where is the metro station?</label>
+        <label class="quiz-opt"><input type="radio" name="q1" value="b" /> B) Could you please explain this step by step?</label>
+        <label class="quiz-opt"><input type="radio" name="q1" value="c" /> C) I forgot my homework today.</label>
+        <div id="fb1" class="feedback"></div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>Q2. What makes an AI prompt give a much better, clearer answer?</strong>
+        <label class="quiz-opt"><input type="radio" name="q2" value="a" /> A) Typing one single unclear word</label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="b" /> B) Mentioning your role, clear topic, language preference, and output format</label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="c" /> C) Sharing your personal bank details in the prompt</label>
+        <div id="fb2" class="feedback"></div>
+      </div>
+
+      <div class="quiz-q">
+        <strong>Q3. (River Safety Quiz for Ages 7–10) What are sneaky dangers we should watch out for near a river?</strong>
+        <label class="quiz-opt"><input type="radio" name="q3" value="a" /> A) Strong water flow, slippery banks, and hidden rocks</label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="b" /> B) Floating paper boats only</label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="c" /> C) Bright sunshine and butterflies</label>
+        <div id="fb3" class="feedback"></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="checkQuiz()">Check My Answers</button>
+      <span id="quizScore" class="toast"></span>
+    </div>
+  </section>
+
+  <!-- TAB 3: WOMEN EMPOWERMENT STUDIO -->
+  <section id="tab-women" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Small-Business Idea Explorer (AI for Self-Reliance)</h2>
+        <p class="sub">Choose your interest and starting budget (in ₹) to generate a custom micro-enterprise action plan prompt.</p>
+        <label for="bizInterest">Area of Interest / Skill</label>
+        <select id="bizInterest">
+          <option value="Home-cooked Tiffin & Healthy Snacks Service">Home-cooked Tiffin & Healthy Snacks</option>
+          <option value="Custom T-Shirt, Mug & Gift Printing">Custom T-Shirt, Mug & Gift Printing</option>
+          <option value="Boutique Tailoring & Alteration Studio">Boutique Tailoring & Alterations</option>
+          <option value="Online/Home Tuition for School Children">Home / Online Tuition Classes</option>
+          <option value="Handmade Crafts, Mehendi & Festive Decor">Handmade Crafts & Festive Decor</option>
+        </select>
+        <label for="bizBudget">Starting Budget</label>
+        <select id="bizBudget">
+          <option value="under ₹5,000">Under ₹5,000 (Zero/Low Investment)</option>
+          <option value="₹5,000 to ₹15,000">₹5,000 – ₹15,000</option>
+          <option value="₹15,000 to ₹30,000">₹15,000 – ₹30,000</option>
+        </select>
+        <label for="bizCity">City / Locality</label>
+        <input id="bizCity" type="text" value="Lucknow, Uttar Pradesh" />
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="generateBizPrompt()">Generate Business Plan Prompt</button>
+          <button class="btn btn-teal" onclick="copyText('bizOut', 'bizToast')">Copy Prompt</button>
+          <span id="bizToast" class="toast"></span>
+        </div>
+        <div id="bizOut" class="prompt-box" style="min-height:130px; margin-top:12px;">Select your skill & budget above to generate a step-by-step small business prompt...</div>
+      </div>
+
+      <div class="card">
+        <h2>Career & Resume Starter Prompt</h2>
+        <p class="sub">Helps college women and career restarters build a crisp ATS-friendly resume and prepare for interviews using ChatGPT or Gemini.</p>
+        <label for="candName">Target Role</label>
+        <input id="candName" type="text" value="Junior Data & Office Operations Executive" />
+        <label for="candSkills">Your Key Strengths / Skills</label>
+        <input id="candSkills" type="text" value="B.Com student, MS Excel, Communication, AI Prompting, Customer Handling" />
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="generateResumePrompt()">Generate Resume & Interview Prompt</button>
+          <button class="btn btn-teal" onclick="copyText('resOut', 'resToast')">Copy Prompt</button>
+          <span id="resToast" class="toast"></span>
+        </div>
+        <div id="resOut" class="prompt-box" style="min-height:130px; margin-top:12px;">Click above to generate your personalised resume + 5 mock interview questions prompt...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DIGITAL SAFETY & RESPONSIBLE AI -->
+  <section id="tab-safety" class="panel">
+    <div class="card">
+      <h2>Responsible AI & Digital Safety Checklist</h2>
+      <p class="sub">Tick each safety habit you pledge to follow when using ChatGPT, Gemini, or any AI tool.</p>
+      <label class="safe-item"><input type="checkbox" class="safe-chk" onchange="updateSafety()" /> <div><strong>1. Protect Personal Privacy:</strong> Never type Aadhaar numbers, bank/UPI details, OTPs, personal photos, home addresses, or phone numbers into public AI chats.</div></label>
+      <label class="safe-item"><input type="checkbox" class="safe-chk" onchange="updateSafety()" /> <div><strong>2. Verify Important Facts:</strong> AI can occasionally hallucinate or make mistakes. Cross-check dates, exam formulas, government schemes, and health/legal information with official sources.</div></label>
+      <label class="safe-item"><input type="checkbox" class="safe-chk" onchange="updateSafety()" /> <div><strong>3. Never Treat AI as a Doctor or Lawyer:</strong> Use AI for general awareness and study support only—consult qualified professionals for medical or legal decisions.</div></label>
+      <label class="safe-item"><input type="checkbox" class="safe-chk" onchange="updateSafety()" /> <div><strong>4. Watch Out for Bias & Deepfakes:</strong> Question stereotypes in AI outputs and verify viral WhatsApp/social media images before forwarding them.</div></label>
+      <label class="safe-item"><input type="checkbox" class="safe-chk" onchange="updateSafety()" /> <div><strong>5. Use AI Ethically for Learning:</strong> Use AI as a tutor to understand concepts rather than blindly copying assignments.</div></label>
+      <div style="margin-top:14px; font-weight:700; color:var(--navy);" id="safetyStatus">Safety Readiness Score: 0 / 5 checked</div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PILOT IMPACT DASHBOARD -->
+  <section id="tab-impact" class="panel">
+    <div class="grid-3" style="margin-bottom:18px;">
+      <div class="kpi"><div class="num">50</div><div class="lbl">Cleaned Pilot Survey Records (from 54 raw)</div></div>
+      <div class="kpi"><div class="num">+160%</div><div class="lbl">Prompt Writing Skill Improvement</div></div>
+      <div class="kpi"><div class="num">76%</div><div class="lbl">Prefer Hindi or Hinglish Guidance</div></div>
+      <div class="kpi"><div class="num">4.78 / 5</div><div class="lbl">Average Participant Satisfaction</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Pre- vs. Post-Workshop Evaluation Across 5 Core Indicators (Scale 1–5)</h2>
+      <p class="sub">Visual summary from <code>cleaned_survey_data.csv</code> (anonymised pilot evaluation dataset analysed via <code>analysis.py</code>). Grey = Pre-Training, Blue = Post-Training.</p>
+
+      <div class="bar-row">
+        <div class="bar-head"><span>AI Awareness</span><span>2.22 &rarr; 4.48 (+102%)</span></div>
+        <div class="bar-track"><div class="bar-post" style="width:89.6%"></div><div class="bar-pre" style="width:44.4%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Prompt Writing Ability</span><span>1.66 &rarr; 4.32 (+160%)</span></div>
+        <div class="bar-track"><div class="bar-post" style="width:86.4%"></div><div class="bar-pre" style="width:33.2%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Independent Practical Usage</span><span>1.82 &rarr; 4.06 (+123%)</span></div>
+        <div class="bar-track"><div class="bar-post" style="width:81.2%"></div><div class="bar-pre" style="width:36.4%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Digital Confidence</span><span>1.92 &rarr; 4.22 (+120%)</span></div>
+        <div class="bar-track"><div class="bar-post" style="width:84.4%"></div><div class="bar-pre" style="width:38.4%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Responsible AI & Safety Awareness</span><span>1.84 &rarr; 4.38 (+138%)</span></div>
+        <div class="bar-track"><div class="bar-post" style="width:87.6%"></div><div class="bar-pre" style="width:36.8%"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>AI for Inclusive Learning and Empowerment</strong> — Developed by <strong>Aditya Gupta</strong> (B.Com, National Post Graduate College, Lucknow) | AICW Fellowship 2026 (Edunet Foundation, Microsoft, LinkedIn & SAP)
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function generatePrompt() {
+    const role = document.getElementById('userRole').value;
+    const goal = document.getElementById('goalType').value;
+    const topic = document.getElementById('topicInput').value.trim() || 'basic digital skills';
+    const lang = document.getElementById('langPref').value;
+
+    let prompt = '';
+    if (goal === 'explain') {
+      prompt = `Act as a friendly, patient tutor.\nI am ${role}.\nExplain "${topic}" in ${lang}.\nKeep the explanation crisp (under 150 words), use one everyday Indian real-life example, and end with 2 quick check-your-understanding questions.`;
+    } else if (goal === 'english') {
+      prompt = `Act as a supportive English communication coach.\nI am ${role}.\nTeach me 5 practical daily-use English sentences related to "${topic}" in ${lang}.\nFor each sentence, include its pronunciation tip and a short 3-question practice quiz at the end with encouraging feedback.`;
+    } else if (goal === 'quiz') {
+      prompt = `Act as an interactive educator.\nI am ${role}.\nGenerate a fun, age-appropriate 3-question quiz on "${topic}" in ${lang} (1 Short Answer, 1 Multiple Choice, 1 Fill in the Blank).\nProvide the correct answers along with warm, encouraging feedback for both right and wrong answers.`;
+    } else if (goal === 'resume') {
+      prompt = `Act as a career mentor for Indian freshers and women returning to work.\nI am ${role} focusing on "${topic}".\nCreate a clean 1-page resume outline highlighting transferable skills, followed by 5 common interview questions with crisp sample answers in ${lang}.`;
+    } else {
+      prompt = `Act as a practical small-business advisor in India.\nI am ${role} interested in "${topic}".\nSuggest 3 realistic, low-investment business ideas with estimated startup cost in INR (₹), target local customers, simple marketing steps via WhatsApp/Instagram, and 1 key risk to avoid. Respond in ${lang}.`;
+    }
+    document.getElementById('promptOutput').textContent = prompt;
+    document.getElementById('copyToast').textContent = '';
+  }
+
+  function loadExample() {
+    document.getElementById('userRole').value = 'a school child aged 8-12';
+    document.getElementById('goalType').value = 'english';
+    document.getElementById('topicInput').value = 'Everyday school and home conversation';
+    document.getElementById('langPref').value = 'Simple English with Hindi meanings (Bilingual)';
+    generatePrompt();
+  }
+
+  function copyPrompt() { copyText('promptOutput', 'copyToast'); }
+
+  function copyText(elId, toastId) {
+    const text = document.getElementById(elId).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const t = document.getElementById(toastId);
+      t.textContent = 'Copied! Paste into ChatGPT or Gemini.';
+      setTimeout(() => t.textContent = '', 3000);
+    });
+  }
+
+  function checkQuiz() {
+    const ans = { q1: 'b', q2: 'b', q3: 'a' };
+    let score = 0;
+    Object.keys(ans).forEach((q, idx) => {
+      const sel = document.querySelector(`input[name="${q}"]:checked`);
+      const fb = document.getElementById('fb' + (idx + 1));
+      if (!sel) { fb.innerHTML = '<span class="no">Please choose an option first.</span>'; return; }
+      if (sel.value === ans[q]) {
+        score++;
+        fb.innerHTML = '<span class="ok">Great job! That is the right answer.</span>';
+      } else {
+        fb.innerHTML = '<span class="no">Nice try! Review the card above and try again.</span>';
+      }
+    });
+    document.getElementById('quizScore').textContent = `Score: ${score} / 3`;
+  }
+
+  function generateBizPrompt() {
+    const skill = document.getElementById('bizInterest').value;
+    const budget = document.getElementById('bizBudget').value;
+    const city = document.getElementById('bizCity').value.trim() || 'Lucknow';
+    document.getElementById('bizOut').textContent =
+`Act as a women entrepreneurship coach in India.
+Help me launch a "${skill}" venture in ${city} with a starting budget of ${budget}.
+Give me:
+1. A simple startup checklist & budget split in ₹ (INR)
+2. Pricing strategy for local customers
+3. 3 free WhatsApp & neighbourhood promotion ideas
+4. Weekly tracking sheet columns I can maintain in Excel.
+Use clear, simple English with key Hindi terms.`;
+  }
+
+  function generateResumePrompt() {
+    const role = document.getElementById('candName').value.trim() || 'Office Executive';
+    const skills = document.getElementById('candSkills').value.trim() || 'MS Excel, Communication';
+    document.getElementById('resOut').textContent =
+`Act as an HR resume coach for women students and freshers in India.
+Draft a clean, ATS-friendly 1-page resume summary and 4 achievement-oriented bullet points for the role of "${role}" using these skills: ${skills}.
+Also generate 5 likely interview questions with short, confident 3-sentence answers.`;
+  }
+
+  function updateSafety() {
+    const checked = document.querySelectorAll('.safe-chk:checked').length;
+    const el = document.getElementById('safetyStatus');
+    el.textContent = checked === 5
+      ? 'Safety Readiness Score: 5 / 5 — You are a Responsible AI Champion!'
+      : `Safety Readiness Score: ${checked} / 5 checked`;
+    el.style.color = checked === 5 ? '#16a34a' : '#0f4c81';
+  }
+
+  generatePrompt();
+</script>
+</body>
+</html>

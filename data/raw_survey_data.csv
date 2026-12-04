@@ -1,0 +1,55 @@
+Participant_ID,Participant_Group,Age_Group,Location_Type,Preferred_Language,Pre_AI_Awareness,Post_AI_Awareness,Pre_Prompt_Writing,Post_Prompt_Writing,Pre_Practical_Usage,Post_Practical_Usage,Pre_Digital_Confidence,Post_Digital_Confidence,Pre_Responsible_AI,Post_Responsible_AI,Workshop_Rating
+AICW-001,Women (Homemakers & Job Seekers),22-35,Residential Neighbourhood,Hinglish,2,4,2.0,4,2,4,3,5.0,2,4,5.0
+AICW-002,Women (Homemakers & Job Seekers),22-35,Near Metro Station,Hindi,2,4,2.0,4,2,4,2,5.0,2,5,4.0
+AICW-003,Women (Homemakers & Job Seekers),22-35,Near Metro Station,Hindi,2,5,1.0,4,2,4,1,3.0,1,4,5.0
+AICW-004,Women (Homemakers & Job Seekers),36-50,Residential Neighbourhood,Hindi,2,4,1.0,3,2,4,1,3.0,1,3,5.0
+AICW-005,Women (Homemakers & Job Seekers),36-50,Near Metro Station,Hinglish,3,5,1.0,4,2,5,1,3.0,2,5,4.0
+AICW-006,Women (Homemakers & Job Seekers),36-50,Near Metro Station, hindi ,2,5,1.0,3,2,4,2,5.0,2,4,5.0
+AICW-007,Women (Homemakers & Job Seekers),22-35,Residential Neighbourhood,English,2,4,3.0,5,2,4,1,4.0,2,5,4.0
+AICW-008,Women (Homemakers & Job Seekers),36-50,Residential Neighbourhood,Hinglish,1,4,,5,1,4,1,3.0,2,5,5.0
+AICW-009,Women (Homemakers & Job Seekers),22-35,Residential Neighbourhood,Hindi,3,5,2.0,5,2,5,2,5.0,1,3,5.0
+AICW-010,Women (Homemakers & Job Seekers),22-35,Residential Neighbourhood,Hinglish,2,4,1.0,4,2,4,2,4.0,1,3,5.0
+AICW-011,Women (Homemakers & Job Seekers),36-50,Residential Neighbourhood,Hinglish,2,4,1.0,4,1,3,2,4.0,3,5,4.0
+AICW-012,Women (Homemakers & Job Seekers),36-50,Near Metro Station,English,3,5,1.0,4,2,4,2,4.0,2,5,5.0
+AICW-013,Women (Homemakers & Job Seekers),22-35,Residential Neighbourhood,Hindi,2,4,1.0,4,1,3,1,4.0,2,4,5.0
+AICW-014,Women (Homemakers & Job Seekers),36-50,Near Metro Station,English,3,5,2.0,5,2,5,2,4.0,2,5,5.0
+AICW-015,Women (Homemakers & Job Seekers),36-50,Near Metro Station,HINGLISH,2,4,2.0,4,2,4,3,5.0,1,4,5.0
+AICW-016,Women (Homemakers & Job Seekers),36-50,Residential Neighbourhood,Hinglish,3,5,2.0,5,2,4,2,5.0,1,4,5.0
+AICW-017,Women (Homemakers & Job Seekers),22-35,Near Metro Station,Hinglish,2,5,2.0,5,3,5,2,5.0,1,4,5.0
+AICW-018,Women (Homemakers & Job Seekers),22-35,Near Metro Station,English,2,4,2.0,4,2,4,2,4.0,2,5,5.0
+AICW-019,Women (Homemakers & Job Seekers),22-35,Near Metro Station,Hinglish,2,5,2.0,4,1,3,2,5.0,2,5,5.0
+AICW-020,Women (Homemakers & Job Seekers),22-35,Near Metro Station,Hinglish,1,4,2.0,5,2,4,2,,2,5,5.0
+AICW-021,School Children (Ages 7-15),11-15,Residential Neighbourhood,English,1,4,1.0,4,2,4,1,4.0,2,5,4.0
+AICW-022,School Children (Ages 7-15),7-10,Local School,Hindi,2,5,3.0,5,2,4,2,5.0,2,4,4.0
+AICW-023,School Children (Ages 7-15),7-10,near metro station ,Hindi,1,3,2.0,5,2,4,4,5.0,2,4,5.0
+AICW-024,School Children (Ages 7-15),11-15,Local School,Hinglish,2,5,2.0,5,1,4,3,5.0,2,4,5.0
+AICW-025,School Children (Ages 7-15),11-15,Local School,Hindi,3,5,1.0,4,3,5,1,3.0,2,5,5.0
+AICW-026,School Children (Ages 7-15),7-10,Local School,Hindi,4,5,1.0,4,1,3,2,4.0,2,4,4.0
+AICW-027,School Children (Ages 7-15),11-15,Local School,Hindi,1,3,2.0,5,1,3,2,4.0,1,4,5.0
+AICW-028,School Children (Ages 7-15),7-10,Local School,Hinglish,3,5,1.0,3,2,4,3,5.0,1,3,5.0
+AICW-029,School Children (Ages 7-15),11-15,Local School,English,2,4,2.0,4,1,3,2,4.0,2,5,5.0
+AICW-030,School Children (Ages 7-15),11-15,Residential Neighbourhood,Hindi,3,5,1.0,4,1,4,2,5.0,2,5,4.0
+AICW-031,School Children (Ages 7-15),11-15,Local School,English,2,5,2.0,5,1,4,2,4.0,2,5,5.0
+AICW-032,School Children (Ages 7-15),7-10,Residential Neighbourhood,Hinglish,2,5,3.0,5,2,4,1,4.0,2,4,5.0
+AICW-033,School Children (Ages 7-15),7-10,Local School,Hinglish,1,3,2.0,5,2,4,1,4.0,2,4,5.0
+AICW-034,School Children (Ages 7-15),7-10,Local School,Hindi,2,5,2.0,5,3,5,2,4.0,1,4,4.0
+AICW-035,School Children (Ages 7-15),11-15,Local School,Hindi,2,4,1.0,4,2,5,2,4.0,2,5,5.0
+AICW-036,College Students,18-21,College Campus,English,3,5,2.0,4,3,5,2,5.0,4,5,5.0
+AICW-037,  College Students,18-21,College Campus,Hindi,3,5,1.0,4,1,3,2,4.0,2,5,5.0
+AICW-038,College Students,18-21,College Campus,English,3,5,2.0,5,2,4,1,3.0,1,4,5.0
+AICW-039,College Students,18-21,College Campus,Hinglish,2,5,2.0,5,2,4,1,4.0,2,5,5.0
+AICW-040,College Students,18-21,College Campus,English,2,4,1.0,4,2,4,2,4.0,1,4,5.0
+AICW-041,College Students,18-21,College Campus,Hinglish,2,5,2.0,4,2,5,3,5.0,1,3,5.0
+AICW-042,College Students,18-21,College Campus,English,1,4,2.0,5,2,4,2,4.0,4,5,
+AICW-043,College Students,18-21,College Campus,English,2,4,2.0,4,2,4,2,4.0,2,5,5.0
+AICW-044,College Students,18-21,College Campus,Hinglish,3,5,1.0,4,2,5,2,4.0,2,5,4.0
+AICW-045,College Students,18-21,College Campus,Hindi,4,5,1.0,3,2,5,1,3.0,2,5,5.0
+AICW-046,Local Community Workers,22-35,Residential Neighbourhood,Hindi,3,5,2.0,5,1,3,2,4.0,2,4,5.0
+AICW-047,Local Community Workers,22-35,Residential Neighbourhood,Hinglish,2,4,2.0,5,2,5,2,4.0,3,5,5.0
+AICW-048,Local Community Workers,22-35,Residential Neighbourhood,Hindi,3,5,1.0,4,2,4,2,5.0,2,5,5.0
+AICW-049,Local Community Workers,36-50,Near Metro Station,Hinglish,2,4,2.0,5,2,4,3,5.0,1,3,4.0
+AICW-050,Local Community Workers,36-50,Residential Neighbourhood,Hindi,2,4,1.0,3,1,3,3,5.0,2,4,5.0
+AICW-003,Women (Homemakers & Job Seekers),22-35,Near Metro Station,Hindi,2,5,1.0,4,2,4,1,3.0,1,4,5.0
+AICW-012,Women (Homemakers & Job Seekers),36-50,Near Metro Station,English,3,5,1.0,4,2,4,2,4.0,2,5,5.0
+AICW-025,School Children (Ages 7-15),11-15,Local School,Hindi,3,5,1.0,4,3,5,1,3.0,2,5,5.0
+AICW-039,College Students,18-21,College Campus,Hinglish,2,5,2.0,5,2,4,1,4.0,2,5,5.0
